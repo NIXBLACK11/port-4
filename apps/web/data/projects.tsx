@@ -37,7 +37,7 @@ export const projects = [
       'Integrated the Jupiter Swap API to automatically convert supported Solana tokens into USDC.',
       'Developed and published an NPM SDK to simplify payment integration for external applications.',
     ],
-    links: [{ type: 'site', url: 'https://pay.nixblack.site/' }],
+    links: [{ type: 'site', url: 'https://pay.nixblack.com/' }],
     projPhoto: '/projects/nixpay.png',
     skills: [
       { icon: '/skills/ts.png', text: 'TypeScript' },
@@ -45,6 +45,13 @@ export const projects = [
       { icon: '/skills/solana.png', text: 'Solana' },
       { icon: '/skills/jupiter.png', text: 'Jupiter API' },
     ],
+  },
+  {
+    projectTitle: 'Nixinv',
+    description: ['An invoice generator tool for creating invoices.'],
+    links: [{ type: 'site', url: 'https://nixinv.nixblack.com' }],
+    projPhoto: '/projects/nixinv.png',
+    skills: [],
   },
   {
     projectTitle: 'Animos',

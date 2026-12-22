@@ -5,6 +5,8 @@ export const dataPhraseTranslations: Record<
   Record<string, string>
 > = {
   hi: {
+    "An invoice generator tool for creating invoices.":
+      "Invoices banane ke liye ek invoice generator tool.",
     "NFT Marketplace": "NFT Marketplace",
     "Ludo Game": "Ludo Game",
     "Go Link Tree": "Go Link Tree",
@@ -212,6 +214,8 @@ export const dataPhraseTranslations: Record<
       "Meta AI ke saath MLH fellowship ke dauran Siddharth ko co-mentor karne ka mauka milna mere liye valuable tha. Program ke dauran Siddharth ne laser_encoders¹ package ke core contributor ke roop mein apni jagah banayi aur AI research community mein meaningful contributions kiye. Unmein se ek contribution ML research mein widely used open-source Python library ke ek long-standing aur hard-to-find bug ko resolve karna tha. Siddharth ne sirf solution nahi nikala, balki quickly pull request bhejkar usse land bhi kiya. Siddharth ke saath kaam karna pleasure tha, aur mujhe umeed hai humare paths future mein phir cross honge!",
   },
   ja: {
+    "An invoice generator tool for creating invoices.":
+      "請求書を作成するための請求書生成ツール。",
     "NFT Marketplace": "NFT Marketplace",
     "Ludo Game": "Ludo Game",
     "Go Link Tree": "Go Link Tree",

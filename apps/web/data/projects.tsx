@@ -51,7 +51,11 @@ export const projects = [
     description: ['An invoice generator tool for creating invoices.'],
     links: [{ type: 'site', url: 'https://nixinv.nixblack.com' }],
     projPhoto: '/projects/nixinv.png',
-    skills: [],
+    skills: [
+      { icon: '/skills/next.png', text: 'Next.js' },
+      { icon: '/skills/react.png', text: 'React' },
+      { icon: '/skills/ts.png', text: 'TypeScript' },
+    ],
   },
   {
     projectTitle: 'Animos',

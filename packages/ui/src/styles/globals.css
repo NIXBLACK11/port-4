@@ -130,6 +130,10 @@
   body {
     overscroll-behavior-y: none;
     }
+  html {
+    /* Clear the 6.5rem sticky header and leave space above anchor targets. */
+    scroll-padding-top: 7.5rem;
+    }
   body {
     @apply bg-background text-foreground;
     }

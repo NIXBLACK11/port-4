@@ -20,6 +20,7 @@ import {
   PortfolioShell,
   usePortfolioLanguage,
 } from "@/components/portfolio/shell"
+import { TimeCelebration } from "@/components/portfolio/celebrations"
 import {
   ExperienceRow,
   PageBlock,
@@ -36,6 +37,11 @@ import {
   shortcuts,
 } from "@/lib/portfolio-data"
 import { getPersonJsonLd, serializeJsonLd } from "@/lib/agent-readiness"
+import {
+  celebrationTimeZone,
+  getScheduledAnimation,
+  type CelebrationAnimation,
+} from "@/lib/celebrations"
 
 export default function Page() {
   return (
@@ -296,18 +302,23 @@ function LocationHoverCard() {
 }
 
 function IndiaTime() {
-  const [time, setTime] = React.useState("")
+  const [clock, setClock] = React.useState<{
+    time: string
+    animation: CelebrationAnimation | null
+  }>({ time: "", animation: null })
 
   React.useEffect(() => {
     function updateTime() {
-      setTime(
-        new Intl.DateTimeFormat("en", {
+      const now = new Date()
+      setClock({
+        time: new Intl.DateTimeFormat("en", {
           hour: "2-digit",
           minute: "2-digit",
           hour12: false,
-          timeZone: "Asia/Kolkata",
-        }).format(new Date())
-      )
+          timeZone: celebrationTimeZone,
+        }).format(now),
+        animation: getScheduledAnimation(now),
+      })
     }
 
     updateTime()
@@ -316,5 +327,7 @@ function IndiaTime() {
     return () => window.clearInterval(interval)
   }, [])
 
-  return <span suppressHydrationWarning>{time || "IST"}</span>
+  return (
+    <TimeCelebration time={clock.time || "IST"} animation={clock.animation} />
+  )
 }

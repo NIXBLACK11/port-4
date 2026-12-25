@@ -1,0 +1,8 @@
+{
+  "timeZone": "Asia/Kolkata",
+  "events": [
+    { "name": "Christmas", "date": "12-25", "animation": "sleigh" },
+    { "name": "Diwali", "date": "2026-11-08", "animation": "rocket" },
+    { "name": "Diwali", "date": "2027-10-29", "animation": "rocket" }
+  ]
+}

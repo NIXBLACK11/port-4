@@ -1,0 +1,196 @@
+"use client"
+
+import { useRef, useState, type CSSProperties } from "react"
+
+import { usePortfolioLanguage } from "@/components/portfolio/shell"
+import type { CelebrationAnimation } from "@/lib/celebrations"
+import styles from "./celebrations.module.css"
+
+const labels = {
+  en: "India time. Hover or tap for today's celebration.",
+  hi: "Bharat ka samay. Aaj ke celebration ke liye hover ya tap karein.",
+  ja: "インド時間。ホバーまたはタップで今日のお祝い。",
+}
+
+export function TimeCelebration({
+  time,
+  animation,
+}: {
+  time: string
+  animation: CelebrationAnimation | null
+}) {
+  const { language } = usePortfolioLanguage()
+  const next = useRef(0)
+  const [celebration, setCelebration] = useState<{
+    animation: CelebrationAnimation
+    id: number
+  } | null>(null)
+
+  function celebrate() {
+    if (!animation) return
+    const id = next.current++
+    setCelebration({ animation, id })
+  }
+
+  if (!animation) {
+    return <span suppressHydrationWarning>{time}</span>
+  }
+
+  return (
+    <span className={styles.anchor}>
+      <button
+        type="button"
+        className={styles.time}
+        aria-label={`${time}. ${labels[language]}`}
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") celebrate()
+        }}
+        onPointerLeave={(event) => {
+          if (event.pointerType === "mouse") setCelebration(null)
+        }}
+        onFocus={(event) => {
+          if (event.currentTarget.matches(":focus-visible")) celebrate()
+        }}
+        onBlur={() => setCelebration(null)}
+        onClick={celebrate}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setCelebration(null)
+        }}
+      >
+        <span suppressHydrationWarning>{time}</span>
+      </button>
+      {celebration?.animation === animation && (
+        <span
+          key={celebration.id}
+          className={styles.celebration}
+          aria-hidden="true"
+        >
+          {animation === "sleigh" ? <Sleigh /> : <Rocket />}
+        </span>
+      )}
+    </span>
+  )
+}
+
+function Sleigh() {
+  return (
+    <svg className={styles.art} viewBox="-120 -140 240 160" fill="none">
+      {Array.from({ length: 16 }, (_, i) => (
+        <circle
+          key={i}
+          className={styles.snow}
+          cx={-85 + ((i * 37) % 170)}
+          cy={-110 + ((i * 19) % 65)}
+          r={i % 3 === 0 ? 2 : 1.2}
+          fill={i % 3 === 0 ? "#d5b66f" : "#91bdb7"}
+          style={{ "--delay": `${0.15 + i * 0.07}s` } as CSSProperties}
+        />
+      ))}
+      <g className={styles.sleigh}>
+        <path
+          d="M-48 7q-18 4-25 0m20 9-13 3m7-23-13-3"
+          stroke="#d8bc79"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          className={styles.trail}
+        />
+        <text x="-32" y="-14" fontSize="28">
+          🎅
+        </text>
+        <text x="-49" y="-6" fontSize="18">
+          🎁
+        </text>
+        <path d="M-47-6h34l8-9h7L-4 4q-1 7-12 7h-24z" fill="#c86e68" />
+        <path
+          d="M-44-5h29M-34 14v6m22-9v9m-35 0h40q9 0 12-7"
+          stroke="#e3bd72"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M0-3q13 6 25-8"
+          stroke="#c49e63"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+        />
+        <text x="19" y="-5" fontSize="29" className={styles.reindeer}>
+          🦌
+        </text>
+        <path
+          d="m-3-31 2 4 4 1-3 3 .7 4-3.7-2-4 2 .8-4-3-3 4.2-1z"
+          fill="#e6c775"
+          className={styles.star}
+        />
+      </g>
+    </svg>
+  )
+}
+
+function Rocket() {
+  return (
+    <svg className={styles.art} viewBox="-120 -140 240 160" fill="none">
+      <g className={styles.rocket}>
+        <path
+          className={styles.fuse}
+          d="M0 1q9 12 3 22"
+          stroke="#d6aa6a"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        <path d="M-7-21h14V1H-7z" fill="#d88a85" />
+        <path d="M-7-21 0-33l7 12z" fill="#dcaf64" />
+        <path d="m-7-16 14 7m-14 2 14 7" stroke="#f4d9a2" strokeWidth="3" />
+        <path
+          d="M0 2v20"
+          stroke="#aa7959"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <path
+          className={styles.flame}
+          d="M-4 4Q-8 12 0 20 8 12 4 4Z"
+          fill="#f0bd64"
+        />
+      </g>
+      {[
+        [-12, -94, "#dbad60", 0.95],
+        [64, -64, "#d88d9b", 1.25],
+        [-69, -54, "#b3a0d0", 1.55],
+      ].map(([x, y, color, delay], i) => (
+        <g key={i} transform={`translate(${x} ${y})`}>
+          <g
+            className={styles.firework}
+            style={{ color, "--delay": `${delay}s` } as CSSProperties}
+          >
+            {Array.from({ length: 12 }, (_, ray) => (
+              <path
+                key={ray}
+                d="M0-9v-12m0-4v-2"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                transform={`rotate(${ray * 30})`}
+              />
+            ))}
+            <circle r="3" fill="currentColor" />
+          </g>
+        </g>
+      ))}
+      <text className={styles.diya} x="-13" y="-18" fontSize="23">
+        🪔
+      </text>
+      {[-42, 38].map((x, i) => (
+        <text
+          key={x}
+          className={styles.sparkle}
+          x={x}
+          y={-35 - i * 12}
+          fontSize="13"
+          style={{ "--delay": `${1.2 + i * 0.3}s` } as CSSProperties}
+        >
+          ✨
+        </text>
+      ))}
+    </svg>
+  )
+}

@@ -1,0 +1,251 @@
+.anchor {
+  position: relative;
+  z-index: 40;
+  display: inline-flex;
+  isolation: isolate;
+}
+
+.time {
+  position: relative;
+  z-index: 2;
+  border-radius: 4px;
+  background: var(--background);
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: color 180ms;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.time:hover,
+.time:focus-visible {
+  color: var(--foreground);
+}
+
+.time:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.celebration {
+  position: absolute;
+  z-index: 1;
+  bottom: -9px;
+  left: 50%;
+  width: 240px;
+  height: 160px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(
+    0 3px 5px color-mix(in srgb, var(--background), transparent 65%)
+  );
+}
+
+.sleigh {
+  animation: sleigh-flight 3.4s cubic-bezier(0.2, 0.65, 0.35, 1) both;
+}
+
+.reindeer {
+  animation: prance 450ms ease-in-out infinite alternate;
+}
+
+.trail,
+.star {
+  animation: twinkle 650ms ease-in-out infinite alternate;
+}
+
+.snow {
+  animation: snowfall 2.7s ease-out var(--delay) both;
+}
+
+.rocket {
+  animation: launch 1.25s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.fuse,
+.flame {
+  transform-origin: 0 4px;
+  animation: flicker 180ms ease-in-out infinite alternate;
+}
+
+.firework {
+  animation: burst 1.6s ease-out var(--delay) both;
+}
+
+.diya {
+  animation: diya-rise 3.1s ease-out both;
+}
+
+.sparkle {
+  animation: sparkle 1.4s ease-out var(--delay) both;
+}
+
+@keyframes sleigh-flight {
+  0% {
+    opacity: 0;
+    transform: translate(0, 15px) scale(0.25) rotate(8deg);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(5px, -23px) scale(0.85) rotate(-8deg);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(16px, -42px) scale(1) rotate(-5deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(40px, -62px) scale(0.95) rotate(-12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(65px, -91px) scale(0.45) rotate(-18deg);
+  }
+}
+
+@keyframes prance {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 0 3px #e6c775);
+  }
+}
+
+@keyframes snowfall {
+  0% {
+    opacity: 0;
+    transform: translate(0, -6px);
+  }
+  20%,
+  55% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(12px, 58px);
+  }
+}
+
+@keyframes launch {
+  0% {
+    opacity: 0;
+    transform: translateY(15px) scale(0.4);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(-10px) rotate(-5deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(-3px, -30px) rotate(-8deg);
+  }
+  85% {
+    opacity: 1;
+    transform: translate(-12px, -75px) scale(0.65);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-12px, -90px) scale(0.15);
+  }
+}
+
+@keyframes flicker {
+  from {
+    transform: scale(0.85, 1);
+  }
+  to {
+    transform: scale(1.1, 0.8);
+  }
+}
+
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.05);
+  }
+  12% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25) translateY(8px);
+  }
+}
+
+@keyframes diya-rise {
+  0%,
+  16% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.5);
+  }
+  32%,
+  75% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.9);
+  }
+}
+
+@keyframes sparkle {
+  0% {
+    opacity: 0;
+    transform: translateY(5px) scale(0.5);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .time {
+    transition: none;
+  }
+  .celebration * {
+    animation: none;
+  }
+  .sleigh {
+    transform: translate(0, -40px);
+  }
+  .snow {
+    opacity: 0.5;
+  }
+  .rocket {
+    transform: translateY(-55px);
+  }
+  .fuse,
+  .flame,
+  .sparkle {
+    display: none;
+  }
+}

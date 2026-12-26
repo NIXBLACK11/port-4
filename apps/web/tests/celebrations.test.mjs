@@ -3,6 +3,8 @@ import { describe, expect, test } from "bun:test"
 import schedule from "../data/celebrations.json"
 import {
   celebrationAnimations,
+  claimCelebrationIntro,
+  getCelebrationDate,
   getScheduledAnimation,
 } from "../lib/celebrations.ts"
 
@@ -68,10 +70,10 @@ describe("celebration schedule", () => {
     }
   })
 
-  test("the existing one-off preview stays confined to its configured year", () => {
-    expect(getScheduledAnimation(new Date("2026-12-26T12:00:00+05:30"))).toBe(
-      "rocket"
-    )
+  test("unscheduled dates stay inactive after removing the test preview", () => {
+    expect(
+      getScheduledAnimation(new Date("2026-12-26T12:00:00+05:30"))
+    ).toBeNull()
     expect(
       getScheduledAnimation(new Date("2027-12-26T12:00:00+05:30"))
     ).toBeNull()
@@ -95,5 +97,69 @@ describe("celebration schedule", () => {
       "sleigh"
     )
     expect(getScheduledAnimation(new Date("2027-12-25T18:30:00Z"))).toBeNull()
+  })
+})
+
+describe("first-visit celebration", () => {
+  function browserStorage() {
+    const values = new Map()
+    return {
+      getItem: (key) => values.get(key) ?? null,
+      setItem: (key, value) => values.set(key, value),
+    }
+  }
+
+  test("plays once and remembers the visit across reloads", () => {
+    const storage = browserStorage()
+    expect(claimCelebrationIntro("2027-12-25", "sleigh", () => storage)).toBe(
+      true
+    )
+    expect(claimCelebrationIntro("2027-12-25", "sleigh", () => storage)).toBe(
+      false
+    )
+  })
+
+  test("each visitor gets their own first play", () => {
+    const firstVisitor = browserStorage()
+    const secondVisitor = browserStorage()
+    expect(
+      claimCelebrationIntro("2027-03-22", "holi", () => firstVisitor)
+    ).toBe(true)
+    expect(
+      claimCelebrationIntro("2027-03-22", "holi", () => secondVisitor)
+    ).toBe(true)
+  })
+
+  test("resets on the next India date even for consecutive days with the same animation", () => {
+    const storage = browserStorage()
+    const beforeMidnight = getCelebrationDate(new Date("2026-12-31T18:29:59Z"))
+    const afterMidnight = getCelebrationDate(new Date("2026-12-31T18:30:00Z"))
+    expect(beforeMidnight).toBe("2026-12-31")
+    expect(afterMidnight).toBe("2027-01-01")
+    expect(
+      claimCelebrationIntro(beforeMidnight, "new-year", () => storage)
+    ).toBe(true)
+    expect(
+      claimCelebrationIntro(afterMidnight, "new-year", () => storage)
+    ).toBe(true)
+    expect(
+      claimCelebrationIntro(afterMidnight, "new-year", () => storage)
+    ).toBe(false)
+  })
+
+  test("still allows a first play when browser storage is blocked", () => {
+    expect(
+      claimCelebrationIntro("2027-10-29", "rocket", () => {
+        throw new Error("Storage blocked")
+      })
+    ).toBe(true)
+    expect(
+      claimCelebrationIntro("2027-10-29", "rocket", () => ({
+        getItem: () => null,
+        setItem: () => {
+          throw new Error("Storage full")
+        },
+      }))
+    ).toBe(true)
   })
 })

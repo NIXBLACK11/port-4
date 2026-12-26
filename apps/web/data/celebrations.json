@@ -79,12 +79,6 @@
       "animation": "candles"
     },
     {
-      "name": "Eid al-Fitr",
-      "date": "2027-03-10",
-      "animation": "crescent",
-      "note": "Tentative India date; update after local moon-sighting announcements."
-    },
-    {
       "name": "Holi",
       "date": "2027-03-22",
       "animation": "holi",
@@ -120,12 +114,6 @@
       "name": "Mahavir Jayanti",
       "date": "2027-04-19",
       "animation": "lotus"
-    },
-    {
-      "name": "Eid al-Adha",
-      "date": "2027-05-17",
-      "animation": "crescent",
-      "note": "Tentative India date; update after local moon-sighting announcements."
     },
     {
       "name": "Buddha Purnima",

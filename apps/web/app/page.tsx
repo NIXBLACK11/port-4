@@ -39,6 +39,7 @@ import {
 import { getPersonJsonLd, serializeJsonLd } from "@/lib/agent-readiness"
 import {
   celebrationTimeZone,
+  getCelebrationDate,
   getScheduledAnimation,
   type CelebrationAnimation,
 } from "@/lib/celebrations"
@@ -304,8 +305,9 @@ function LocationHoverCard() {
 function IndiaTime() {
   const [clock, setClock] = React.useState<{
     time: string
+    date: string
     animation: CelebrationAnimation | null
-  }>({ time: "", animation: null })
+  }>({ time: "", date: "", animation: null })
 
   React.useEffect(() => {
     function updateTime() {
@@ -317,6 +319,7 @@ function IndiaTime() {
           hour12: false,
           timeZone: celebrationTimeZone,
         }).format(now),
+        date: getCelebrationDate(now),
         animation: getScheduledAnimation(now),
       })
     }
@@ -328,6 +331,10 @@ function IndiaTime() {
   }, [])
 
   return (
-    <TimeCelebration time={clock.time || "IST"} animation={clock.animation} />
+    <TimeCelebration
+      time={clock.time || "IST"}
+      date={clock.date}
+      animation={clock.animation}
+    />
   )
 }

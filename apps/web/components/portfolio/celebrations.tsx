@@ -1,9 +1,12 @@
 "use client"
 
-import { useRef, useState, type CSSProperties } from "react"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
 
 import { usePortfolioLanguage } from "@/components/portfolio/shell"
-import type { CelebrationAnimation } from "@/lib/celebrations"
+import {
+  claimCelebrationIntro,
+  type CelebrationAnimation,
+} from "@/lib/celebrations"
 import { FestivalScene } from "./festival-scenes"
 import styles from "./celebrations.module.css"
 
@@ -15,20 +18,65 @@ const labels = {
 
 export function TimeCelebration({
   time,
+  date,
   animation,
 }: {
   time: string
+  date: string
   animation: CelebrationAnimation | null
 }) {
   const { language } = usePortfolioLanguage()
   const next = useRef(0)
+  const introduced = useRef<string | null>(null)
   const [celebration, setCelebration] = useState<{
     animation: CelebrationAnimation
     id: number
   } | null>(null)
 
+  useEffect(() => {
+    if (!animation || !date) return
+    const activeAnimation = animation
+    const visit = `${date}:${animation}`
+    let frame: number | undefined
+
+    function introduce() {
+      if (
+        document.visibilityState !== "visible" ||
+        introduced.current === visit
+      )
+        return
+      if (frame !== undefined) window.cancelAnimationFrame(frame)
+      frame = window.requestAnimationFrame(() => {
+        if (
+          document.visibilityState !== "visible" ||
+          introduced.current === visit
+        )
+          return
+        introduced.current = visit
+        if (
+          !claimCelebrationIntro(
+            date,
+            activeAnimation,
+            () => window.localStorage
+          )
+        )
+          return
+        setCelebration({ animation: activeAnimation, id: next.current++ })
+      })
+    }
+
+    introduce()
+    document.addEventListener("visibilitychange", introduce)
+    return () => {
+      document.removeEventListener("visibilitychange", introduce)
+      if (frame !== undefined) window.cancelAnimationFrame(frame)
+    }
+  }, [animation, date])
+
   function celebrate() {
     if (!animation) return
+    introduced.current = `${date}:${animation}`
+    claimCelebrationIntro(date, animation, () => window.localStorage)
     const id = next.current++
     setCelebration({ animation, id })
   }

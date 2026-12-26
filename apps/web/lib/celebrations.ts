@@ -12,7 +12,6 @@ export const celebrationAnimations = [
   "flowers",
   "hearts",
   "candles",
-  "crescent",
   "easter",
   "harvest",
   "bow",
@@ -38,13 +37,17 @@ const dateFormatter = new Intl.DateTimeFormat("en", {
   day: "2-digit",
 })
 
-/** MM-DD repeats annually; YYYY-MM-DD matches only that date. */
-export function getScheduledAnimation(now: Date): CelebrationAnimation | null {
+export function getCelebrationDate(now: Date): string {
   const parts = Object.fromEntries(
     dateFormatter.formatToParts(now).map(({ type, value }) => [type, value])
   )
-  const monthDay = `${parts.month}-${parts.day}`
-  const fullDate = `${parts.year}-${monthDay}`
+  return `${parts.year}-${parts.month}-${parts.day}`
+}
+
+/** MM-DD repeats annually; YYYY-MM-DD matches only that date. */
+export function getScheduledAnimation(now: Date): CelebrationAnimation | null {
+  const fullDate = getCelebrationDate(now)
+  const monthDay = fullDate.slice(5)
   const event =
     schedule.events.find(({ date }) => date === fullDate) ??
     schedule.events.find(({ date }) => date === monthDay)
@@ -53,4 +56,22 @@ export function getScheduledAnimation(now: Date): CelebrationAnimation | null {
     celebrationAnimations.find((animation) => animation === event?.animation) ??
     null
   )
+}
+
+/** Remember one automatic introduction per browser, holiday date, and animation. */
+export function claimCelebrationIntro(
+  date: string,
+  animation: CelebrationAnimation,
+  getStorage: () => Pick<Storage, "getItem" | "setItem">
+): boolean {
+  try {
+    const storage = getStorage()
+    const key = "portfolio:celebration:last-intro"
+    const visit = `${date}:${animation}`
+    if (storage.getItem(key) === visit) return false
+    storage.setItem(key, visit)
+  } catch {
+    // Storage restrictions should not prevent the visitor from seeing the scene.
+  }
+  return true
 }

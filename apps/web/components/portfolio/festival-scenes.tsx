@@ -90,11 +90,7 @@ function ColorClouds() {
 
 function FestivalSparks({ animation }: { animation: FestivalAnimation }) {
   const palette =
-    animation === "tricolor"
-      ? ["#ff943d", "#4999ff", "#26bf78"]
-      : animation === "crescent"
-        ? ["#ffce54", "#49d6ba", "#ffd877"]
-        : colors
+    animation === "tricolor" ? ["#ff943d", "#4999ff", "#26bf78"] : colors
   return (
     <>
       {Array.from({ length: 7 }, (_, i) => (
@@ -376,23 +372,6 @@ const artwork: Record<FestivalAnimation, ReactNode> = {
           <Flame />
         </g>
       ))}
-    </>
-  ),
-  crescent: (
-    <>
-      <g className={styles.sway}>
-        <path d="M9-24a25 25 0 1 0 15 43A23 23 0 0 1 9-24Z" fill="#ffd052" />
-        <path
-          d="m28-20 2.5 5 5.5.8-4 3.8 1 5.5-5-2.6-5 2.6 1-5.5-4-3.8 5.5-.8Z"
-          fill="#ffe599"
-        />
-      </g>
-      <path
-        d="M-24 29q24-8 48 0"
-        stroke="#48cfb3"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
     </>
   ),
   easter: (

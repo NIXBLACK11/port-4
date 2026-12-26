@@ -37,13 +37,33 @@
       "animation": "halloween"
     },
     {
-      "name": "Christmas Eve",
-      "date": "12-24",
+      "name": "Christmas",
+      "date": "12-25",
       "animation": "sleigh"
     },
     {
-      "name": "Christmas",
-      "date": "12-25",
+      "name": "Christmas season",
+      "date": "12-26",
+      "animation": "sleigh"
+    },
+    {
+      "name": "Christmas season",
+      "date": "12-27",
+      "animation": "sleigh"
+    },
+    {
+      "name": "Christmas season",
+      "date": "12-28",
+      "animation": "sleigh"
+    },
+    {
+      "name": "Christmas season",
+      "date": "12-29",
+      "animation": "sleigh"
+    },
+    {
+      "name": "Christmas season",
+      "date": "12-30",
       "animation": "sleigh"
     },
     {

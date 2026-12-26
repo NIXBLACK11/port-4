@@ -20,6 +20,7 @@ import {
 import { cn } from "@workspace/ui/lib/utils"
 import { useAnalyticsSummary, useVisitorStats } from "@/app/contact/hooks"
 import { AssistantLauncher } from "@/components/portfolio/assistant-launcher"
+import { SeasonalSides } from "@/components/portfolio/seasonal-sides"
 import { dataPhraseTranslations } from "@/lib/data-translations"
 import { navItems, profile, searchItems } from "@/lib/portfolio-data"
 
@@ -886,6 +887,7 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
       value={{ language, setLanguage, copy, t }}
     >
       <div className="min-h-svh bg-background text-foreground">
+        <SeasonalSides />
         <div className="mx-auto flex w-full max-w-3xl flex-col px-0 pb-0 sm:px-6 lg:w-1/2 lg:min-w-[680px] lg:px-0">
           <header className="line-solid sticky top-0 z-30 bg-background/92 px-3 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:mx-0 lg:border-x">
             <div className="flex items-center justify-between gap-3">

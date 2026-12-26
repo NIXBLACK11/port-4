@@ -1,0 +1,300 @@
+.scenery {
+  --snow-color: #a3becd;
+  --snow-bank: #e8f1f6;
+  display: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+:global(.dark) .scenery {
+  --snow-color: #dfedf5;
+  --snow-bank: #c6dce7;
+}
+
+@media (min-width: 1024px) {
+  .scenery {
+    display: block;
+  }
+}
+
+.side {
+  position: fixed;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  /* Match the shell's max-w-3xl, lg:w-1/2 and 680px minimum width. */
+  width: calc((100vw - clamp(680px, 50vw, 48rem)) / 2 - 24px);
+  overflow: hidden;
+  contain: layout paint;
+}
+
+.left {
+  left: 0;
+}
+.right {
+  right: 0;
+}
+
+.side::before {
+  position: absolute;
+  inset: 35% 0 0;
+  content: "";
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    color-mix(in srgb, var(--snow-bank), transparent 66%),
+    transparent 70%
+  );
+  opacity: 0.6;
+}
+
+.newYear .side::before {
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    color-mix(in srgb, #dbc797, transparent 76%),
+    transparent 70%
+  );
+}
+
+.confetti {
+  position: absolute;
+  top: -20px;
+  opacity: 0.65;
+  animation: confetti-fall var(--duration) linear var(--delay) infinite;
+}
+
+.balloons {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: balloon-sway 6s ease-in-out infinite alternate;
+}
+
+.partyBurst {
+  animation: party-burst 5s ease-out var(--delay) infinite both;
+}
+.partyTwinkle {
+  animation: bauble-glow 3s ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+@keyframes confetti-fall {
+  from {
+    transform: translate3d(0, -20px, 0) rotate(0);
+  }
+  to {
+    transform: translate3d(var(--drift), calc(100dvh + 40px), 0)
+      rotate(var(--rotation));
+  }
+}
+
+@keyframes balloon-sway {
+  from {
+    transform: rotate(-2deg) translateY(0);
+  }
+  to {
+    transform: rotate(2deg) translateY(-4px);
+  }
+}
+
+@keyframes party-burst {
+  0%,
+  8% {
+    opacity: 0;
+    transform: scale(0.08);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+.lights {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: min(100%, 280px);
+  height: auto;
+  overflow: visible;
+  transform: translateX(-50%);
+}
+
+.bulb {
+  animation: lights-glow 3s ease-in-out var(--delay) infinite alternate;
+}
+
+.snowfall {
+  position: absolute;
+  inset: 0;
+}
+
+.flake {
+  position: absolute;
+  top: -20px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--snow-color);
+  opacity: var(--opacity);
+  animation: snowfall var(--duration) linear var(--delay) infinite;
+}
+
+.crystal {
+  border-radius: 0;
+  background: none;
+  color: var(--snow-color);
+}
+.crystal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ground {
+  position: absolute;
+  bottom: -30px;
+  left: -10%;
+  width: 120%;
+  height: 70px;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(
+    var(--snow-bank),
+    color-mix(in srgb, var(--snow-bank), var(--background) 50%)
+  );
+  opacity: 0.55;
+}
+
+.character {
+  position: absolute;
+  bottom: 23px;
+  left: 50%;
+  width: clamp(100px, 82%, 190px);
+  max-height: 46vh;
+  transform: translateX(-50%);
+}
+
+.right .character {
+  width: clamp(100px, 86%, 205px);
+}
+
+.illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 46vh;
+  overflow: visible;
+  filter: drop-shadow(
+    0 5px 10px color-mix(in srgb, var(--snow-color), transparent 88%)
+  );
+}
+
+.snowBank {
+  fill: var(--snow-bank);
+}
+
+.scarf {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: scarf-flutter 3.5s ease-in-out infinite alternate;
+}
+
+.eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 8s ease-in-out infinite;
+}
+
+.evergreen {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: pine-sway 6s ease-in-out infinite alternate;
+}
+
+.treeStar {
+  animation: star-glow 3.5s ease-in-out infinite alternate;
+}
+.ornament {
+  animation: bauble-glow 3s ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes snowfall {
+  from {
+    transform: translate3d(0, -20px, 0);
+  }
+  to {
+    transform: translate3d(var(--drift), calc(100dvh + 40px), 0);
+  }
+}
+
+@keyframes lights-glow {
+  from {
+    opacity: 0.65;
+    filter: drop-shadow(0 0 1px currentColor);
+  }
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 0 4px currentColor);
+  }
+}
+
+@keyframes scarf-flutter {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  44%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.15);
+  }
+}
+
+@keyframes pine-sway {
+  from {
+    transform: rotate(-0.7deg);
+  }
+  to {
+    transform: rotate(0.7deg);
+  }
+}
+
+@keyframes star-glow {
+  from {
+    filter: drop-shadow(0 0 1px #e8c36b);
+  }
+  to {
+    filter: drop-shadow(0 0 6px #e8c36b);
+  }
+}
+
+@keyframes bauble-glow {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.scenery[data-paused="true"] * {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scenery * {
+    animation: none;
+  }
+  .snowfall {
+    display: none;
+  }
+}

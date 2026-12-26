@@ -9,11 +9,13 @@ import {
 } from "../lib/celebrations.ts"
 
 describe("celebration schedule", () => {
-  test("Christmas repeats annually", () => {
+  test("Christmas runs from December 25 through 30 every year", () => {
     for (const year of [2026, 2027, 2028]) {
-      expect(
-        getScheduledAnimation(new Date(`${year}-12-25T12:00:00+05:30`))
-      ).toBe("sleigh")
+      for (let day = 25; day <= 30; day++) {
+        expect(
+          getScheduledAnimation(new Date(`${year}-12-${day}T12:00:00+05:30`))
+        ).toBe("sleigh")
+      }
     }
   })
 
@@ -30,7 +32,9 @@ describe("celebration schedule", () => {
   })
 
   test("New Year's Eve rolls into New Year's Day at India midnight", () => {
-    expect(getScheduledAnimation(new Date("2026-12-30T18:29:59Z"))).toBeNull()
+    expect(getScheduledAnimation(new Date("2026-12-30T18:29:59Z"))).toBe(
+      "sleigh"
+    )
     expect(getScheduledAnimation(new Date("2026-12-30T18:30:00Z"))).toBe(
       "new-year"
     )
@@ -70,18 +74,18 @@ describe("celebration schedule", () => {
     }
   })
 
-  test("unscheduled dates stay inactive after removing the test preview", () => {
+  test("Christmas does not start before December 25", () => {
     expect(
-      getScheduledAnimation(new Date("2026-12-26T12:00:00+05:30"))
+      getScheduledAnimation(new Date("2026-12-24T12:00:00+05:30"))
     ).toBeNull()
     expect(
-      getScheduledAnimation(new Date("2027-12-26T12:00:00+05:30"))
+      getScheduledAnimation(new Date("2027-12-24T12:00:00+05:30"))
     ).toBeNull()
   })
 
   test("ordinary dates have no animation", () => {
     expect(
-      getScheduledAnimation(new Date("2027-12-26T12:00:00+05:30"))
+      getScheduledAnimation(new Date("2027-12-23T12:00:00+05:30"))
     ).toBeNull()
     expect(
       getScheduledAnimation(new Date("2026-07-01T12:00:00+05:30"))
@@ -89,14 +93,16 @@ describe("celebration schedule", () => {
   })
 
   test("starts and stops at India midnight even when UTC has a different date", () => {
-    expect(getScheduledAnimation(new Date("2027-12-23T18:29:59Z"))).toBeNull()
-    expect(getScheduledAnimation(new Date("2027-12-23T18:30:00Z"))).toBe(
+    expect(getScheduledAnimation(new Date("2027-12-24T18:29:59Z"))).toBeNull()
+    expect(getScheduledAnimation(new Date("2027-12-24T18:30:00Z"))).toBe(
       "sleigh"
     )
-    expect(getScheduledAnimation(new Date("2027-12-25T18:29:59Z"))).toBe(
+    expect(getScheduledAnimation(new Date("2027-12-30T18:29:59Z"))).toBe(
       "sleigh"
     )
-    expect(getScheduledAnimation(new Date("2027-12-25T18:30:00Z"))).toBeNull()
+    expect(getScheduledAnimation(new Date("2027-12-30T18:30:00Z"))).toBe(
+      "new-year"
+    )
   })
 })
 

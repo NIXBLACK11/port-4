@@ -1,6 +1,34 @@
 import schedule from "../data/celebrations.json"
 
-export type CelebrationAnimation = "sleigh" | "rocket"
+export const celebrationAnimations = [
+  "sleigh",
+  "rocket",
+  "new-year",
+  "holi",
+  "bonfire",
+  "kites",
+  "tricolor",
+  "lanterns",
+  "flowers",
+  "hearts",
+  "candles",
+  "crescent",
+  "easter",
+  "harvest",
+  "bow",
+  "lotus",
+  "chariot",
+  "rakhi",
+  "flute",
+  "ganesha",
+  "boat",
+  "dandiya",
+  "coins",
+  "sunrise",
+  "halloween",
+] as const
+
+export type CelebrationAnimation = (typeof celebrationAnimations)[number]
 export const celebrationTimeZone = schedule.timeZone
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
@@ -21,9 +49,8 @@ export function getScheduledAnimation(now: Date): CelebrationAnimation | null {
     schedule.events.find(({ date }) => date === fullDate) ??
     schedule.events.find(({ date }) => date === monthDay)
 
-  if (event?.animation === "sleigh" || event?.animation === "rocket") {
-    return event.animation
-  }
-
-  return null
+  return (
+    celebrationAnimations.find((animation) => animation === event?.animation) ??
+    null
+  )
 }

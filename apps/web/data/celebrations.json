@@ -1,8 +1,191 @@
 {
   "timeZone": "Asia/Kolkata",
+  "dateFormats": {
+    "MM-DD": "Repeats every year",
+    "YYYY-MM-DD": "Only this date"
+  },
+  "sources": [
+    "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2027",
+    "https://www.timeanddate.com/holidays/india/2027",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2333136&lang=2&reg=48",
+    "https://www.drikpanchang.com/festivals/dhanteras/festivals-dhanteras-puja-timings.html?geoname-id=1261481&year=2027"
+  ],
   "events": [
-    { "name": "Christmas", "date": "12-25", "animation": "sleigh" },
-    { "name": "Diwali", "date": "2026-11-08", "animation": "rocket" },
-    { "name": "Diwali", "date": "2027-10-29", "animation": "rocket" }
+    {
+      "name": "New Year's Day",
+      "date": "01-01",
+      "animation": "new-year"
+    },
+    {
+      "name": "Republic Day",
+      "date": "01-26",
+      "animation": "tricolor"
+    },
+    {
+      "name": "Valentine's Day",
+      "date": "02-14",
+      "animation": "hearts"
+    },
+    {
+      "name": "Independence Day",
+      "date": "08-15",
+      "animation": "tricolor"
+    },
+    {
+      "name": "Halloween",
+      "date": "10-31",
+      "animation": "halloween"
+    },
+    {
+      "name": "Christmas Eve",
+      "date": "12-24",
+      "animation": "sleigh"
+    },
+    {
+      "name": "Christmas",
+      "date": "12-25",
+      "animation": "sleigh"
+    },
+    {
+      "name": "New Year's Eve",
+      "date": "12-31",
+      "animation": "new-year"
+    },
+    {
+      "name": "Lohri",
+      "date": "2027-01-14",
+      "animation": "bonfire",
+      "note": "New Delhi festival date per Drik Panchang; some government holiday calendars use the preceding day."
+    },
+    {
+      "name": "Makar Sankranti / Pongal",
+      "date": "2027-01-15",
+      "animation": "kites",
+      "note": "New Delhi festival date per Drik Panchang; some government holiday calendars use the preceding day."
+    },
+    {
+      "name": "Lunar New Year",
+      "date": "2027-02-06",
+      "animation": "lanterns"
+    },
+    {
+      "name": "Vasant Panchami",
+      "date": "2027-02-11",
+      "animation": "flowers"
+    },
+    {
+      "name": "Maha Shivaratri",
+      "date": "2027-03-06",
+      "animation": "candles"
+    },
+    {
+      "name": "Eid al-Fitr",
+      "date": "2027-03-10",
+      "animation": "crescent",
+      "note": "Tentative India date; update after local moon-sighting announcements."
+    },
+    {
+      "name": "Holi",
+      "date": "2027-03-22",
+      "animation": "holi",
+      "note": "Festival date for New Delhi per Drik Panchang; the government holiday is March 23, also configured."
+    },
+    {
+      "name": "Holi (public holiday)",
+      "date": "2027-03-23",
+      "animation": "holi",
+      "note": "Central government holiday; festival observance on March 22 is also configured."
+    },
+    {
+      "name": "Easter",
+      "date": "2027-03-28",
+      "animation": "easter"
+    },
+    {
+      "name": "Ugadi / Gudi Padwa",
+      "date": "2027-04-07",
+      "animation": "flowers"
+    },
+    {
+      "name": "Vaisakhi / Vishu / Tamil New Year",
+      "date": "2027-04-14",
+      "animation": "harvest"
+    },
+    {
+      "name": "Ram Navami",
+      "date": "2027-04-15",
+      "animation": "bow"
+    },
+    {
+      "name": "Mahavir Jayanti",
+      "date": "2027-04-19",
+      "animation": "lotus"
+    },
+    {
+      "name": "Eid al-Adha",
+      "date": "2027-05-17",
+      "animation": "crescent",
+      "note": "Tentative India date; update after local moon-sighting announcements."
+    },
+    {
+      "name": "Buddha Purnima",
+      "date": "2027-05-20",
+      "animation": "lotus"
+    },
+    {
+      "name": "Rath Yatra",
+      "date": "2027-07-05",
+      "animation": "chariot"
+    },
+    {
+      "name": "Raksha Bandhan",
+      "date": "2027-08-17",
+      "animation": "rakhi"
+    },
+    {
+      "name": "Janmashtami",
+      "date": "2027-08-25",
+      "animation": "flute"
+    },
+    {
+      "name": "Ganesh Chaturthi",
+      "date": "2027-09-04",
+      "animation": "ganesha"
+    },
+    {
+      "name": "Onam",
+      "date": "2027-09-12",
+      "animation": "boat"
+    },
+    {
+      "name": "Navratri begins",
+      "date": "2027-09-30",
+      "animation": "dandiya"
+    },
+    {
+      "name": "Dussehra",
+      "date": "2027-10-09",
+      "animation": "bow"
+    },
+    {
+      "name": "Dhanteras",
+      "date": "2027-10-27",
+      "animation": "coins"
+    },
+    {
+      "name": "Diwali",
+      "date": "2027-10-29",
+      "animation": "rocket"
+    },
+    {
+      "name": "Chhath Puja",
+      "date": "2027-11-04",
+      "animation": "sunrise"
+    },
+    {
+      "name": "Guru Nanak Jayanti",
+      "date": "2027-11-14",
+      "animation": "candles"
+    }
   ]
 }

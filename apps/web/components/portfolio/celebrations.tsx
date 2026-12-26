@@ -4,6 +4,7 @@ import { useRef, useState, type CSSProperties } from "react"
 
 import { usePortfolioLanguage } from "@/components/portfolio/shell"
 import type { CelebrationAnimation } from "@/lib/celebrations"
+import { FestivalScene } from "./festival-scenes"
 import styles from "./celebrations.module.css"
 
 const labels = {
@@ -37,21 +38,19 @@ export function TimeCelebration({
   }
 
   return (
-    <span className={styles.anchor}>
+    <span
+      className={styles.anchor}
+      onPointerEnter={(event) => {
+        if (event.pointerType !== "touch") celebrate()
+      }}
+    >
       <button
         type="button"
         className={styles.time}
         aria-label={`${time}. ${labels[language]}`}
-        onPointerEnter={(event) => {
-          if (event.pointerType === "mouse") celebrate()
-        }}
-        onPointerLeave={(event) => {
-          if (event.pointerType === "mouse") setCelebration(null)
-        }}
         onFocus={(event) => {
           if (event.currentTarget.matches(":focus-visible")) celebrate()
         }}
-        onBlur={() => setCelebration(null)}
         onClick={celebrate}
         onKeyDown={(event) => {
           if (event.key === "Escape") setCelebration(null)
@@ -64,8 +63,17 @@ export function TimeCelebration({
           key={celebration.id}
           className={styles.celebration}
           aria-hidden="true"
+          onAnimationEnd={(event) => {
+            if (event.target === event.currentTarget) setCelebration(null)
+          }}
         >
-          {animation === "sleigh" ? <Sleigh /> : <Rocket />}
+          {animation === "sleigh" ? (
+            <Sleigh />
+          ) : animation === "rocket" ? (
+            <Rocket />
+          ) : (
+            <FestivalScene animation={animation} />
+          )}
         </span>
       )}
     </span>
@@ -74,13 +82,13 @@ export function TimeCelebration({
 
 function Sleigh() {
   return (
-    <svg className={styles.art} viewBox="-120 -140 240 160" fill="none">
+    <svg className={styles.art} viewBox="-60 -36 300 72" fill="none">
       {Array.from({ length: 16 }, (_, i) => (
         <circle
           key={i}
           className={styles.snow}
-          cx={-85 + ((i * 37) % 170)}
-          cy={-110 + ((i * 19) % 65)}
+          cx={40 + ((i * 17) % 180)}
+          cy={-12 + ((i * 7) % 24)}
           r={i % 3 === 0 ? 2 : 1.2}
           fill={i % 3 === 0 ? "#d5b66f" : "#91bdb7"}
           style={{ "--delay": `${0.15 + i * 0.07}s` } as CSSProperties}
@@ -100,10 +108,10 @@ function Sleigh() {
         <text x="-49" y="-6" fontSize="18">
           🎁
         </text>
-        <path d="M-47-6h34l8-9h7L-4 4q-1 7-12 7h-24z" fill="#c86e68" />
+        <path d="M-47-6h34l8-9h7L-4 4q-1 7-12 7h-24z" fill="#ed7068" />
         <path
           d="M-44-5h29M-34 14v6m22-9v9m-35 0h40q9 0 12-7"
-          stroke="#e3bd72"
+          stroke="#ffd063"
           strokeWidth="2.5"
           strokeLinecap="round"
         />
@@ -128,7 +136,7 @@ function Sleigh() {
 
 function Rocket() {
   return (
-    <svg className={styles.art} viewBox="-120 -140 240 160" fill="none">
+    <svg className={styles.art} viewBox="-60 -36 300 72" fill="none">
       <g className={styles.rocket}>
         <path
           className={styles.fuse}
@@ -137,8 +145,8 @@ function Rocket() {
           strokeWidth="1.5"
           strokeLinecap="round"
         />
-        <path d="M-7-21h14V1H-7z" fill="#d88a85" />
-        <path d="M-7-21 0-33l7 12z" fill="#dcaf64" />
+        <path d="M-7-21h14V1H-7z" fill="#f17f86" />
+        <path d="M-7-21 0-33l7 12z" fill="#ffcb55" />
         <path d="m-7-16 14 7m-14 2 14 7" stroke="#f4d9a2" strokeWidth="3" />
         <path
           d="M0 2v20"
@@ -149,13 +157,13 @@ function Rocket() {
         <path
           className={styles.flame}
           d="M-4 4Q-8 12 0 20 8 12 4 4Z"
-          fill="#f0bd64"
+          fill="#ffca4b"
         />
       </g>
       {[
-        [-12, -94, "#dbad60", 0.95],
-        [64, -64, "#d88d9b", 1.25],
-        [-69, -54, "#b3a0d0", 1.55],
+        [110, 0, "#ffca57", 0.95],
+        [165, 0, "#fb88ac", 1.25],
+        [215, 0, "#b295ff", 1.55],
       ].map(([x, y, color, delay], i) => (
         <g key={i} transform={`translate(${x} ${y})`}>
           <g
@@ -176,16 +184,16 @@ function Rocket() {
           </g>
         </g>
       ))}
-      <text className={styles.diya} x="-13" y="-18" fontSize="23">
+      <text className={styles.diya} x="-13" y="10" fontSize="28">
         🪔
       </text>
-      {[-42, 38].map((x, i) => (
+      {[185, 225].map((x, i) => (
         <text
           key={x}
           className={styles.sparkle}
           x={x}
-          y={-35 - i * 12}
-          fontSize="13"
+          y="8"
+          fontSize="20"
           style={{ "--delay": `${1.2 + i * 0.3}s` } as CSSProperties}
         >
           ✨

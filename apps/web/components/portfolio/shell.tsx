@@ -21,6 +21,7 @@ import { cn } from "@workspace/ui/lib/utils"
 import { useAnalyticsSummary, useVisitorStats } from "@/app/contact/hooks"
 import { AssistantLauncher } from "@/components/portfolio/assistant-launcher"
 import { SeasonalSides } from "@/components/portfolio/seasonal-sides"
+import { CelebrationModeToggle } from "@/components/portfolio/celebration-preview"
 import { dataPhraseTranslations } from "@/lib/data-translations"
 import { navItems, profile, searchItems } from "@/lib/portfolio-data"
 
@@ -929,6 +930,7 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
                   <Search className="size-3.5" />
                 </button>
                 <LanguageSwitch />
+                <CelebrationModeToggle />
                 <ThemeSwitch />
               </div>
             </div>

@@ -1,5 +1,6 @@
 {
   "timeZone": "Asia/Kolkata",
+  "preview": { "enabled": true, "intervalMs": 2000 },
   "dateFormats": {
     "MM-DD": "Repeats every year",
     "YYYY-MM-DD": "Only this date"

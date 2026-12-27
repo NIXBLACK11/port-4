@@ -7,8 +7,11 @@ import {
   type CelebrationAnimation,
 } from "@/lib/celebrations"
 import styles from "./seasonal-sides.module.css"
+import { useCelebrationPreview } from "./celebration-preview"
+import { FestivalSides } from "./festival-side-scenes"
 
 export function SeasonalSides() {
+  const preview = useCelebrationPreview()
   const [season, setSeason] = useState<{
     animation: CelebrationAnimation | null
     paused: boolean
@@ -31,11 +34,13 @@ export function SeasonalSides() {
     }
   }, [])
 
-  if (season.animation === "sleigh")
-    return <ChristmasSides paused={season.paused} />
-  if (season.animation === "new-year")
-    return <NewYearSides paused={season.paused} />
-  return null
+  const animation = preview?.animation ?? season.animation
+  const paused = season.paused || preview?.paused === true
+  if (animation === "sleigh") return <ChristmasSides paused={paused} />
+  if (animation === "new-year") return <NewYearSides paused={paused} />
+  return animation ? (
+    <FestivalSides key={animation} animation={animation} paused={paused} />
+  ) : null
 }
 
 export function NewYearSides({ paused = false }: { paused?: boolean }) {

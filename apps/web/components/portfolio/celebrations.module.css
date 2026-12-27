@@ -1,6 +1,6 @@
 .anchor {
   position: relative;
-  z-index: 40;
+  z-index: 10;
   display: inline-flex;
   isolation: isolate;
 }
@@ -284,6 +284,50 @@
 
 .art text {
   fill: var(--foreground);
+}
+
+.previewPlayback .sleigh,
+.previewPlayback .procession {
+  animation-duration: 1.6s;
+}
+.previewPlayback .rocket {
+  animation-duration: 0.6s;
+}
+.previewPlayback .snow,
+.previewPlayback .confetti {
+  animation-duration: 1.3s;
+  animation-delay: calc(var(--delay) / 2.1);
+}
+.previewPlayback .powder {
+  animation-duration: 1.05s;
+  animation-delay: calc(var(--delay) / 2.1);
+}
+.previewPlayback .festivalSpark {
+  animation-duration: 0.9s;
+  animation-delay: calc(var(--delay) / 2.1);
+}
+.previewPlayback .firework {
+  animation-duration: 0.76s;
+  animation-delay: calc(var(--delay) / 2.1);
+}
+.previewPlayback .diya {
+  animation-duration: 1.48s;
+}
+.previewPlayback .sparkle {
+  animation-duration: 0.67s;
+  animation-delay: calc(var(--delay) / 2.1);
+}
+.previewPlayback[data-paused="true"],
+.previewPlayback[data-paused="true"] * {
+  animation-play-state: paused;
+}
+
+/* Show a visible pose when stepping to another animation while paused. */
+.previewPlayback[data-paused="true"] * {
+  animation-delay: -0.6s;
+}
+.previewPlayback[data-paused="true"] .rocket {
+  animation-delay: -0.25s;
 }
 
 @keyframes celebration-lifetime {

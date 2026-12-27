@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { Toaster } from "sonner"
 
 import { ThemeProvider } from "@/components/theme-provider"
+import { CelebrationPreviewProvider } from "@/components/portfolio/celebration-preview"
 
 let browserQueryClient: QueryClient | undefined
 
@@ -25,7 +26,9 @@ function getQueryClient() {
 export function AppProviders({ children }: { children: React.ReactNode }) {
   return (
     <QueryClientProvider client={getQueryClient()}>
-      <ThemeProvider>{children}</ThemeProvider>
+      <ThemeProvider>
+        <CelebrationPreviewProvider>{children}</CelebrationPreviewProvider>
+      </ThemeProvider>
       <Toaster
         closeButton
         position="top-center"

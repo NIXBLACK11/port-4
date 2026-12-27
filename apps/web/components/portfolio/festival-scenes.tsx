@@ -9,6 +9,14 @@ type FestivalAnimation = Exclude<CelebrationAnimation, "sleigh" | "rocket">
 
 const colors = ["#ff4f98", "#ffca36", "#28cdb0", "#9c78ff", "#ff7945"]
 
+export function FestivalEmblem({
+  animation,
+}: {
+  animation: FestivalAnimation
+}) {
+  return <>{artwork[animation]}</>
+}
+
 export function FestivalScene({ animation }: { animation: FestivalAnimation }) {
   return (
     <svg className={styles.art} viewBox="-60 -36 300 72" fill="none">

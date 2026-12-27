@@ -29,6 +29,38 @@ export const celebrationAnimations = [
 
 export type CelebrationAnimation = (typeof celebrationAnimations)[number]
 export const celebrationTimeZone = schedule.timeZone
+export const celebrationModeAvailable = schedule.preview.enabled
+export const celebrationPreviewInterval = Math.max(
+  500,
+  schedule.preview.intervalMs
+)
+
+export const celebrationNames: Record<CelebrationAnimation, string> = {
+  sleigh: "Christmas sleigh",
+  rocket: "Diwali rocket",
+  "new-year": "New Year",
+  holi: "Holi colours",
+  bonfire: "Lohri bonfire",
+  kites: "Sankranti kites",
+  tricolor: "Tricolour flag",
+  lanterns: "Lunar New Year",
+  flowers: "Flower garland",
+  hearts: "Valentine hearts",
+  candles: "Candles",
+  easter: "Easter bunny",
+  harvest: "Harvest pot",
+  bow: "Bow and arrow",
+  lotus: "Lotus",
+  chariot: "Rath Yatra",
+  rakhi: "Rakhi",
+  flute: "Janmashtami flute",
+  ganesha: "Ganesha",
+  boat: "Onam boat",
+  dandiya: "Dandiya sticks",
+  coins: "Dhanteras coins",
+  sunrise: "Chhath sunrise",
+  halloween: "Halloween pumpkin",
+}
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
   timeZone: celebrationTimeZone,

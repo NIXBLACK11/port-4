@@ -55,6 +55,197 @@
   );
 }
 
+.festivalSides .side::before {
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    color-mix(in srgb, var(--festival-color), transparent 87%),
+    transparent 72%
+  );
+}
+
+.festivalCrown {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  width: min(96%, 280px);
+  height: auto;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+
+.ambient {
+  position: absolute;
+  inset: 0;
+}
+
+.festivalParticle {
+  position: absolute;
+  top: -22px;
+  opacity: 0.48;
+  animation: festival-fall var(--duration) linear var(--delay) infinite;
+}
+
+.festivalParticle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.risingParticle {
+  top: auto;
+  bottom: -16px;
+  animation-name: festival-rise;
+}
+.floatingParticle {
+  animation-name: festival-drift;
+}
+
+.motifFloat {
+  animation: motif-float 5s ease-in-out infinite alternate;
+}
+.flowerDrift {
+  animation: flower-turn 28s linear infinite;
+}
+.mandalaTurn {
+  animation: flower-turn 55s linear infinite;
+}
+.pinwheelSpin {
+  animation: flower-turn 12s linear infinite;
+}
+.lampFlame {
+  transform-origin: center bottom;
+  animation: lamp-flicker 2s ease-in-out infinite alternate;
+}
+.grainSway,
+.lanternSwing {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: grain-sway 5s ease-in-out infinite alternate;
+}
+.lanternSwing {
+  transform-origin: top center;
+}
+.bellSwing {
+  transform-origin: center top;
+  animation: bell-sway 6s ease-in-out infinite alternate;
+}
+.ripples {
+  animation: water-ripples 4s ease-in-out infinite alternate;
+}
+.powderPuffs {
+  animation: powder-breathe 5s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ghostFloat {
+  animation: ghost-hover 4s ease-in-out infinite alternate;
+}
+
+@keyframes festival-fall {
+  from {
+    transform: translate3d(0, -22px, 0) rotate(0);
+  }
+  to {
+    transform: translate3d(var(--drift), calc(100dvh + 44px), 0)
+      rotate(var(--rotation));
+  }
+}
+
+@keyframes festival-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+  15%,
+  70% {
+    opacity: 0.48;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift), calc(-100dvh - 32px), 0)
+      rotate(var(--rotation));
+  }
+}
+
+@keyframes festival-drift {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translate3d(-5px, 3px, 0);
+  }
+  50% {
+    opacity: 0.55;
+    transform: translate3d(5px, -3px, 0);
+  }
+}
+
+@keyframes motif-float {
+  from {
+    transform: translateY(1px) rotate(-0.7deg);
+  }
+  to {
+    transform: translateY(-2px) rotate(0.7deg);
+  }
+}
+
+@keyframes flower-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes lamp-flicker {
+  from {
+    transform: scale(0.95, 1) rotate(-2deg);
+  }
+  to {
+    transform: scale(1.02, 0.95) rotate(2deg);
+  }
+}
+@keyframes grain-sway {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
+@keyframes bell-sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+@keyframes water-ripples {
+  from {
+    opacity: 0.6;
+    transform: translateX(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+}
+@keyframes powder-breathe {
+  from {
+    opacity: 0.65;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+@keyframes ghost-hover {
+  from {
+    transform: translateY(0) rotate(-1deg);
+  }
+  to {
+    transform: translateY(-7px) rotate(1deg);
+  }
+}
+
 .confetti {
   position: absolute;
   top: -20px;
@@ -295,6 +486,9 @@
     animation: none;
   }
   .snowfall {
+    display: none;
+  }
+  .ambient {
     display: none;
   }
 }

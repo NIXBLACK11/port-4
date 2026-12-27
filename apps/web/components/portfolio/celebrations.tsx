@@ -5,9 +5,11 @@ import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { usePortfolioLanguage } from "@/components/portfolio/shell"
 import {
   claimCelebrationIntro,
+  celebrationNames,
   type CelebrationAnimation,
 } from "@/lib/celebrations"
 import { FestivalScene } from "./festival-scenes"
+import { useCelebrationPreview } from "./celebration-preview"
 import styles from "./celebrations.module.css"
 
 const labels = {
@@ -26,6 +28,8 @@ export function TimeCelebration({
   animation: CelebrationAnimation | null
 }) {
   const { language } = usePortfolioLanguage()
+  const preview = useCelebrationPreview()
+  const previewing = preview !== null
   const next = useRef(0)
   const introduced = useRef<string | null>(null)
   const [celebration, setCelebration] = useState<{
@@ -34,6 +38,10 @@ export function TimeCelebration({
   } | null>(null)
 
   useEffect(() => {
+    if (previewing) {
+      const frame = window.requestAnimationFrame(() => setCelebration(null))
+      return () => window.cancelAnimationFrame(frame)
+    }
     if (!animation || !date) return
     const activeAnimation = animation
     const visit = `${date}:${animation}`
@@ -71,17 +79,21 @@ export function TimeCelebration({
       document.removeEventListener("visibilitychange", introduce)
       if (frame !== undefined) window.cancelAnimationFrame(frame)
     }
-  }, [animation, date])
+  }, [animation, date, previewing])
 
   function celebrate() {
-    if (!animation) return
+    if (!animation || previewing) return
     introduced.current = `${date}:${animation}`
     claimCelebrationIntro(date, animation, () => window.localStorage)
     const id = next.current++
     setCelebration({ animation, id })
   }
 
-  if (!animation) {
+  const activeAnimation =
+    preview?.animation ??
+    (celebration?.animation === animation ? animation : null)
+
+  if (!animation && !preview) {
     return <span suppressHydrationWarning>{time}</span>
   }
 
@@ -95,37 +107,44 @@ export function TimeCelebration({
       <button
         type="button"
         className={styles.time}
-        aria-label={`${time}. ${labels[language]}`}
+        aria-label={`${time}. ${preview ? `Celebration mode: ${celebrationNames[preview.animation]}` : labels[language]}`}
         onFocus={(event) => {
           if (event.currentTarget.matches(":focus-visible")) celebrate()
         }}
         onClick={celebrate}
         onKeyDown={(event) => {
           if (event.key === "Escape") setCelebration(null)
+          if (event.key === "Escape") preview?.stop()
         }}
       >
         <span suppressHydrationWarning>{time}</span>
       </button>
-      {celebration?.animation === animation && (
+      {activeAnimation && (
         <span
-          key={celebration.id}
-          className={styles.celebration}
+          key={preview ? `preview-${preview.index}` : celebration?.id}
+          className={`${styles.celebration} ${preview ? styles.previewPlayback : ""}`}
+          data-paused={preview?.paused}
           aria-hidden="true"
           onAnimationEnd={(event) => {
-            if (event.target === event.currentTarget) setCelebration(null)
+            if (!preview && event.target === event.currentTarget)
+              setCelebration(null)
           }}
         >
-          {animation === "sleigh" ? (
-            <Sleigh />
-          ) : animation === "rocket" ? (
-            <Rocket />
-          ) : (
-            <FestivalScene animation={animation} />
-          )}
+          <CelebrationArtwork animation={activeAnimation} />
         </span>
       )}
     </span>
   )
+}
+
+export function CelebrationArtwork({
+  animation,
+}: {
+  animation: CelebrationAnimation
+}) {
+  if (animation === "sleigh") return <Sleigh />
+  if (animation === "rocket") return <Rocket />
+  return <FestivalScene animation={animation} />
 }
 
 function Sleigh() {
